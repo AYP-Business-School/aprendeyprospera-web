@@ -375,9 +375,9 @@ img { max-width: 100%; height: auto; display: block; }
       </ul>
     </div>
     <div class="card">
-      <div class="raised"><b class="num">$2,032</b><span>de $7,000</span></div>
-      <div class="bar" role="img" aria-label="29 % de la meta"><i style="width:29%"></i></div>
-      <div class="meta"><span>29 % de la meta</span><span>Faltan $4,968</span></div>
+      <div class="raised"><b class="num" id="neche-raised">$2,132</b><span id="neche-goal">de $7,000</span></div>
+      <div class="bar" id="neche-bar" role="img" aria-label="30 % de la meta"><i style="width:30%"></i></div>
+      <div class="meta"><span id="neche-pct">30 % de la meta</span><span id="neche-left">Faltan $4,868</span></div>
       <div class="amounts" aria-label="Montos sugeridos">
         <a href="https://www.paypal.com/ncp/payment/NLZPQPF4H5M5E" target="_blank" rel="noopener">$25</a>
         <a href="https://www.paypal.com/ncp/payment/8LQTPET243M96" target="_blank" rel="noopener">$50</a>
@@ -385,7 +385,8 @@ img { max-width: 100%; height: auto; display: block; }
         <a href="https://www.paypal.com/ncp/payment/SMR565323V8PC" target="_blank" rel="noopener">$250</a>
       </div>
       <a class="btn" href="https://www.paypal.com/ncp/payment/AY6MTS8NQ4TKE" target="_blank" rel="noopener">Donar otro monto</a>
-      <p class="small">Donación deducible de impuestos en EE. UU. según lo permita la ley, a través de AYP Business School, organización 501(c)(3). Cifras al 22 de noviembre de 2026. <a href="https://claude.ai/artifact/UqB4zue1KTpGzzoFz2YYz1" target="_blank" rel="noopener">Ver el avance en vivo</a></p>
+      <p class="small">Donación deducible de impuestos en EE. UU. según lo permita la ley, a través de AYP Business School, organización 501(c)(3).</p>
+      <p class="small"><span id="neche-asof">Cifras al 3 de diciembre de 2026.</span> <a href="https://claude.ai/artifact/UqB4zue1KTpGzzoFz2YYz1" target="_blank" rel="noopener">Ver el avance en vivo</a></p>
     </div>
   </div>
 </section>
@@ -625,5 +626,29 @@ img { max-width: 100%; height: auto; display: block; }
     </div>
   </div>
 </footer>
+<script>
+/* Campaña NECHE: lee el total de la hoja de Google "Campaña NECHE · Total para la web" (fila 2: recaudado, meta). Si falla, quedan las cifras escritas arriba. */
+(function(){
+  var SHEET='https://docs.google.com/spreadsheets/d/1EV2lNdVegiSUrISYnzsWCvbuGLKRqhRPlPXyT2TF2_w/gviz/tq?tqx=out:csv';
+  var en=document.documentElement.lang==='en';
+  function $(id){return document.getElementById(id);}
+  if(!$('neche-raised')||!window.fetch)return;
+  function num(t){return Number(String(t||'').replace(/[^0-9.]/g,''));}
+  function usd(n){return '$'+Math.round(n).toLocaleString('en-US');}
+  fetch(SHEET+'&t='+Date.now()).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(csv){
+    var row=(csv.trim().split(/\r?\n/)[1]||'').match(/"([^"]*)"|[^,]+/g)||[];
+    var raised=num(row[0]&&row[0].replace(/"/g,'')), goal=num(row[1]&&row[1].replace(/"/g,''));
+    if(!(raised>=0)||!(goal>0))return;
+    var pct=Math.min(100,Math.floor(raised/goal*100)), pctTxt=en?pct+'% of the goal':pct+'\u00a0% de la meta';
+    $('neche-raised').textContent=usd(raised);
+    $('neche-goal').textContent=(en?'of ':'de ')+usd(goal);
+    $('neche-bar').setAttribute('aria-label',pctTxt);
+    $('neche-bar').firstElementChild.style.width=pct+'%';
+    $('neche-pct').textContent=pctTxt;
+    $('neche-left').textContent=raised>=goal?(en?'Goal reached!':'¡Meta alcanzada!'):(en?usd(goal-raised)+' to go':'Faltan '+usd(goal-raised));
+    $('neche-asof').textContent=en?'Figures updated automatically.':'Cifras actualizadas automáticamente.';
+  }).catch(function(){});
+})();
+</script>
 </body>
 </html>
