@@ -136,3 +136,11 @@ body { font-family: var(--font-body); }
 
 /* Notas internas "Por completar": ocultas en la versión pública */
 .todo { display: none !important; }
+
+/* Redes sociales (íconos) */
+.social { display: flex; flex-wrap: wrap; gap: 10px; margin-top: var(--space-md); }
+.social a { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: var(--color-night-text); border: 1px solid var(--color-night-rule); transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
+.social a:hover { background: var(--color-night-text); color: var(--color-night); }
+.social-light a { color: var(--color-night); border-color: currentColor; }
+.social-light a:hover { background: var(--color-night); color: #fff; border-color: var(--color-night); }
+@media (prefers-reduced-motion: reduce) { .social a { transition: none; } }
