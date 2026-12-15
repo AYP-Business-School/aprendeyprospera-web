@@ -154,6 +154,19 @@ img { max-width: 100%; height: auto; display: block; }
 .forum-num { display: flex; flex-direction: column; justify-content: flex-end; padding: var(--space-xl); background: var(--color-accent); color: var(--color-ink); }
 .forum-num b { font-variant-numeric: tabular-nums; font-size: var(--text-huge); line-height: 0.85; letter-spacing: -0.05em; font-weight: 800; }
 .forum-num span { margin-top: var(--space-md); font-weight: 800; font-size: var(--text-lg); }
+@media (min-width: 60.0625rem) { .forum:has(.forum-posters) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.forum-posters { position: relative; background: var(--color-night-2); display: flex; flex-direction: column; justify-content: center; }
+.forum-posters .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.forum-posters .track::-webkit-scrollbar { display: none; }
+.forum-posters figure { flex: 0 0 100%; margin: 0; scroll-snap-align: start; display: flex; align-items: center; justify-content: center; }
+.forum-posters img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
+.forum-posters .ctrl { display: flex; align-items: center; justify-content: center; gap: var(--space-sm); padding: var(--space-sm); }
+.forum-posters button { font: inherit; cursor: pointer; border: 0; background: transparent; color: var(--color-night-text); }
+.forum-posters .arrow { width: 40px; height: 40px; border-radius: var(--radius-pill); border: 1px solid var(--color-night-rule); font-size: 1.25rem; line-height: 1; }
+.forum-posters .arrow:hover { border-color: var(--color-accent); }
+.forum-posters .dot { width: 12px; height: 12px; padding: 0; border-radius: var(--radius-pill); background: var(--color-night-rule); }
+.forum-posters .dot[aria-current="true"] { background: var(--color-accent); }
+.forum-posters .dots { display: flex; gap: var(--space-xs); }
 .forum-body { padding: var(--space-xl); display: flex; flex-direction: column; gap: var(--space-md); }
 .forum-body h3 { font-size: var(--text-xl); }
 .forum-body .actions { margin-top: auto; padding-top: var(--space-md); }
@@ -477,7 +490,13 @@ img { max-width: 100%; height: auto; display: block; }
     </div>
     <div class="split">
       <article class="forum night" aria-labelledby="f71">
-        <div class="forum-num"><b class="num">71</b><span>Virtual Forum</span></div>
+        <div class="forum-posters" role="region" aria-roledescription="carousel" aria-label="Speaker posters for Virtual Forum 71">
+          <div class="track">
+            <figure><img src="../fotos/poster-foro71-gisella-en.jpg" alt="Poster for the 71st Virtual Forum with Gisella Soriano, Director of Small Business and Corporate Financing, City of Boston. Topic: 2027 Finances: Organize Your Money Today and Build Your Financial Stability" width="1080" height="1080" loading="lazy"></figure>
+            <figure><img src="../fotos/poster-foro71-ana-en.jpg" alt="Poster for the 71st Virtual Forum with Ana St. Louis, CEO and Founder of V.I.S.E. BRIDGE, Finance and Marketing Specialist. Topic: May 2027 find you creating, growing, and building, not just surviving" width="1080" height="1080" loading="lazy"></figure>
+          </div>
+          <div class="ctrl"><button class="arrow prev" type="button" aria-label="Previous poster">&#8249;</button><div class="dots"><button class="dot" type="button" aria-label="Show poster for Gisella Soriano" aria-current="true"></button><button class="dot" type="button" aria-label="Show poster for Ana St. Louis" aria-current="false"></button></div><button class="arrow next" type="button" aria-label="Next poster">&#8250;</button></div>
+        </div>
         <div class="forum-body">
           <p class="muted">Friday, December 18, 7:00 p.m. (Boston), on Zoom</p>
           <h3 id="f71">Close the year with financial intelligence. Plan your success for the next one!</h3>
@@ -659,6 +678,26 @@ img { max-width: 100%; height: auto; display: block; }
     $('neche-left').textContent=raised>=goal?(en?'Goal reached!':'¡Meta alcanzada!'):(en?usd(goal-raised)+' to go':'Faltan '+usd(goal-raised));
     $('neche-asof').textContent=en?'Figures updated automatically.':'Cifras actualizadas automáticamente.';
   }).catch(function(){});
+})();
+</script>
+<script>
+/* Foro Virtual: pósteres de las ponentes. Pasan solos cada 6 s; se detienen al pasar el cursor o enfocar, y no se mueven si la persona pide menos movimiento. */
+(function(){
+  var box=document.querySelector('.forum-posters'); if(!box)return;
+  var track=box.querySelector('.track'), slides=track.children, n=slides.length;
+  var dots=box.querySelectorAll('.dot'), i=0, timer=null;
+  function go(k){ i=(k+n)%n; track.scrollTo({left:slides[i].offsetLeft-track.offsetLeft,behavior:'smooth'}); mark(); }
+  function mark(){ for(var d=0;d<dots.length;d++)dots[d].setAttribute('aria-current',d===i?'true':'false'); }
+  track.addEventListener('scroll',function(){ var k=Math.round(track.scrollLeft/track.clientWidth); if(k!==i){i=k;mark();} },{passive:true});
+  box.querySelector('.prev').addEventListener('click',function(){go(i-1);});
+  box.querySelector('.next').addEventListener('click',function(){go(i+1);});
+  for(var d=0;d<dots.length;d++)(function(k){dots[k].addEventListener('click',function(){go(k);});})(d);
+  var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function start(){ if(!calm&&n>1&&!timer)timer=setInterval(function(){go(i+1);},6000); }
+  function stop(){ clearInterval(timer); timer=null; }
+  box.addEventListener('mouseenter',stop); box.addEventListener('mouseleave',start);
+  box.addEventListener('focusin',stop); box.addEventListener('focusout',start);
+  start();
 })();
 </script>
 </body>
