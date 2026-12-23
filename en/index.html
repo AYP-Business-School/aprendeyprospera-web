@@ -163,6 +163,7 @@ img { max-width: 100%; height: auto; display: block; }
 .forum-posters img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: contain; }
 .forum-posters figure a { display: block; width: 100%; }
 .forum-posters figure a:focus-visible { outline-offset: -4px; }
+.forum-body .deadline { color: var(--color-yellow); font-weight: 800; }
 .forum details p { margin-top: var(--space-xs); line-height: 1.6; }
 .forum-posters .ctrl { display: flex; align-items: center; justify-content: center; gap: var(--space-sm); padding: var(--space-sm); }
 .forum-posters button { font: inherit; cursor: pointer; border: 0; background: transparent; color: var(--color-night-text); }
@@ -438,6 +439,7 @@ img { max-width: 100%; height: auto; display: block; }
         <div class="forum-body">
           <p class="muted">Coming soon. Aprende y Prospera’s annual recognition</p>
           <h3 id="dba">Dream Builders Awards 2026</h3>
+          <p class="deadline"><span data-closed="Nominations are closed">Nominations close December 24, 2026</span></p>
           <p class="muted">The Dream Builders Awards are Aprende y Prospera’s annual recognition celebrating the volunteers who, throughout the year, have shown exceptional commitment to our mission. These awards honor those whose dedication, talent, generosity and meaningful contributions have left a positive mark on our organization and on the communities we serve.</p>
           <p class="muted">More than recognizing individual achievements, the Dream Builders Awards celebrate the power of working together and the impact of people who, by sharing their time, knowledge and experience, help build opportunities and make other people’s dreams come true.</p>
           <details>
@@ -759,6 +761,13 @@ img { max-width: 100%; height: auto; display: block; }
   btn.addEventListener('click',function(){ cmd('unMute'); cmd('setVolume',[100]); cmd('seekTo',[0,true]); cmd('playVideo'); btn.hidden=true; });
   a.addEventListener('click',function(e){ if(e.ctrlKey||e.metaKey||e.shiftKey)return; e.preventDefault(); play(false); f.focus(); });
   if(!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches))play(true);
+})();
+</script>
+<script>
+/* Dream Builders Awards: al terminar el 24 de diciembre de 2026 (hora de Boston), el aviso de cierre cambia solo. */
+(function(){
+  if(Date.now()<Date.parse('2026-12-25T00:00:00-05:00'))return;
+  document.querySelectorAll('[data-closed]').forEach(function(e){e.textContent=e.getAttribute('data-closed');});
 })();
 </script>
 </body>
