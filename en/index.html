@@ -324,20 +324,24 @@ img { max-width: 100%; height: auto; display: block; }
 .social a:focus-visible { outline: 2px solid #03C2FF; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .social a { transition: none; } }
 
-/* Saludo de Navidad y Año Nuevo (temporal: retirar en enero) */
-.greeting { padding-block: var(--space-3xl); }
-.greeting .grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: center; }
-.greeting .kind { color: var(--color-yellow); font-weight: 800; margin-bottom: var(--space-sm); }
-.greeting .lead { margin-top: var(--space-md); }
-.greeting .wish { margin-top: var(--space-lg); font-weight: 800; font-size: var(--text-lg); line-height: 1.35; }
+/* Saludo de Navidad y Año Nuevo en la portada (temporal). Al retirarlo, volver a poner fotos/hero-talento-latino-ia.jpg en .hero-visual */
+.greeting .kind { color: var(--color-yellow); font-weight: 800; }
+.greeting h2 { font-size: var(--text-xl); margin-top: var(--space-2xs); }
+.greeting .wish { margin-top: var(--space-xs); color: var(--color-night-muted); }
 .greeting .player { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius-card); overflow: hidden; background: var(--color-night-2); }
-.greeting .player a, .greeting .player iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
+.greeting .player > a, .greeting .player iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
 .greeting .player a:focus-visible { outline-offset: -4px; }
 .greeting .player img { width: 100%; height: 100%; object-fit: cover; }
 .greeting .play { position: absolute; left: var(--space-md); bottom: var(--space-md); display: flex; align-items: center; gap: var(--space-sm); background: var(--color-paper); color: var(--color-ink); border-radius: var(--radius-pill); padding: var(--space-xs) var(--space-lg) var(--space-xs) var(--space-xs); font-weight: 800; }
 .greeting .play i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--color-accent); }
 .greeting .play svg { width: 16px; height: 16px; fill: var(--color-ink); margin-left: var(--space-3xs); }
-@media (max-width: 60rem) { .greeting { padding-block: var(--space-2xl); } .greeting .grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); } }
+.greeting .foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); margin-top: var(--space-md); }
+.greeting .sound { flex: none; font-family: inherit; }
+.greeting .sound[hidden] { display: none; }
+.show .wide { grid-column: 1 / -1; aspect-ratio: 21 / 9; }
+@media (min-width: 60.0625rem) { .show figure:not(.big):not(.wide) img { position: absolute; inset: 0; } }
+@media (max-width: 60rem) { .greeting { order: -1; } .hero { padding-top: var(--space-lg); } .show .wide { aspect-ratio: 16 / 9; } }
+@media (max-width: 40rem) { .greeting .foot { flex-direction: column; align-items: stretch; gap: var(--space-md); } }
 </style>
 <link rel="alternate" hreflang="es" href="../index.html">
 <link rel="alternate" hreflang="en" href="index.html">
@@ -386,8 +390,16 @@ img { max-width: 100%; height: auto; display: block; }
         <a class="btn btn-secondary" href="admissions.html#costos">Costs and scholarships</a>
       </div>
     </div>
-    <div class="hero-visual">
-      <img src="../fotos/hero-talento-latino-ia.jpg" alt="Latino Talent in the Age of AI panel at Venture Café, Cambridge, with the Aprende y Prospera audience" width="1200" height="900">
+    <div class="greeting">
+      <div class="player"><a href="https://youtu.be/5JBEWYwDbnU" data-video="5JBEWYwDbnU" data-title="The Light We Share"><img src="https://i.ytimg.com/vi/5JBEWYwDbnU/maxresdefault.jpg" alt="" width="1280" height="720"><span class="play"><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z"/></svg></i>Watch the video (2:05)</span></a></div>
+      <div class="foot">
+        <div>
+          <p class="kind">Christmas and New Year 2027</p>
+          <h2>The Light We Share</h2>
+          <p class="wish">Merry Christmas, and a New Year full of new opportunities!</p>
+        </div>
+        <button class="btn btn-primary sound" type="button" hidden>Turn on sound</button>
+      </div>
     </div>
   </div>
 </section>
@@ -400,18 +412,6 @@ img { max-width: 100%; height: auto; display: block; }
       <li><b class="num">130</b><span>volunteers</span></li>
       <li><b class="num">70</b><span>virtual forums</span></li>
     </ul>
-  </div>
-</section>
-
-<section class="greeting night" id="saludo" aria-labelledby="gr-h">
-  <div class="container grid">
-    <div class="player"><a href="https://youtu.be/5JBEWYwDbnU" data-video="5JBEWYwDbnU" data-title="The Light We Share"><img src="https://i.ytimg.com/vi/5JBEWYwDbnU/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy"><span class="play"><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z"/></svg></i>Watch the video (2:05)</span></a></div>
-    <div>
-      <p class="kind">Christmas and New Year 2027</p>
-      <h2 id="gr-h">The Light We Share</h2>
-      <p class="lead">Every great story begins with a small light. Thank you to every volunteer, instructor, mentor and student who shares their knowledge to open opportunities for others.</p>
-      <p class="wish">Merry Christmas, and a New Year full of new opportunities!</p>
-    </div>
   </div>
 </section>
 
@@ -586,6 +586,7 @@ img { max-width: 100%; height: auto; display: block; }
       <figure class="big"><img src="../fotos/noche-latina-1.jpg" alt="Group photo of the Aprende y Prospera community at Noche Latina, at ZUMIX" loading="lazy" width="1200" height="900"><figcaption>Noche Latina, East Boston, 2026</figcaption></figure>
       <figure><img src="../fotos/talento-latino-ia-panel.jpg" alt="Panelists at Latino Talent in the Age of AI at Venture Café" loading="lazy" width="1200" height="800"><figcaption>Latino Talent in the Age of AI</figcaption></figure>
       <figure><img src="../fotos/talento-latino-ia-publico.jpg" alt="A full room in Cambridge, MA" loading="lazy" width="1200" height="800"><figcaption>A full room in Cambridge, MA</figcaption></figure>
+      <figure class="wide"><img src="../fotos/hero-talento-latino-ia.jpg" alt="Latino Talent in the Age of AI panel at Venture Café, Cambridge, with the Aprende y Prospera audience" loading="lazy" width="1400" height="788"><figcaption>Venture Café, Cambridge, October 2026</figcaption></figure>
     </div>
     <div class="rail-head"><h3>Featured videos</h3><a class="link" href="https://www.youtube.com/@aprendeyprosperalatam3778">YouTube channel</a></div>
     <ul class="rail">
@@ -731,20 +732,34 @@ img { max-width: 100%; height: auto; display: block; }
 })();
 </script>
 <script>
-/* Saludo de fin de año: el video de YouTube se carga solo al pulsar. Sin JavaScript, el enlace abre YouTube. */
+/* Saludo de fin de año: el video empieza solo y sin sonido (los navegadores no permiten iniciar con sonido); el botón lo activa desde el inicio. Al terminar vuelve la imagen. Si la persona pide menos movimiento, espera a que pulse. Sin JavaScript, el enlace abre YouTube. */
 (function(){
-  var a=document.querySelector('.greeting .player a'); if(!a)return;
-  a.addEventListener('click',function(e){
-    if(e.ctrlKey||e.metaKey||e.shiftKey)return;
-    e.preventDefault();
-    var f=document.createElement('iframe');
-    f.src='https://www.youtube-nocookie.com/embed/'+a.getAttribute('data-video')+'?autoplay=1&rel=0&playsinline=1';
+  var box=document.querySelector('.greeting'); if(!box)return;
+  var player=box.querySelector('.player'), a=player.querySelector('a'), btn=box.querySelector('.sound'), f=null;
+  var HOST='https://www.youtube-nocookie.com';
+  function send(o){ if(f&&f.contentWindow)f.contentWindow.postMessage(JSON.stringify(o),HOST); }
+  function cmd(n,args){ send({event:'command',func:n,args:args||[]}); }
+  function play(muted){
+    var web=/^http/.test(location.protocol);
+    f=document.createElement('iframe');
     f.title=a.getAttribute('data-title');
     f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.allowFullscreen=true;
     f.referrerPolicy='strict-origin-when-cross-origin';
-    a.parentNode.replaceChild(f,a); f.focus();
+    f.src=HOST+'/embed/'+a.getAttribute('data-video')+'?autoplay=1&mute='+(muted?1:0)+'&rel=0&playsinline=1&enablejsapi=1'+(web?'&origin='+encodeURIComponent(location.origin):'');
+    f.addEventListener('load',function(){ send({event:'listening',id:1}); });
+    a.hidden=true; a.style.display='none'; player.appendChild(f); btn.hidden=!muted;
+  }
+  function reset(){ if(f){player.removeChild(f);f=null;} a.hidden=false; a.style.display=''; btn.hidden=true; }
+  window.addEventListener('message',function(e){
+    if(!f||e.source!==f.contentWindow||e.origin!==HOST)return;
+    var d; try{d=JSON.parse(e.data);}catch(x){return;}
+    if(d&&d.info&&d.info.playerState===0)reset();
+    else if(d&&d.info&&d.info.muted===false)btn.hidden=true;
   });
+  btn.addEventListener('click',function(){ cmd('unMute'); cmd('setVolume',[100]); cmd('seekTo',[0,true]); cmd('playVideo'); btn.hidden=true; });
+  a.addEventListener('click',function(e){ if(e.ctrlKey||e.metaKey||e.shiftKey)return; e.preventDefault(); play(false); f.focus(); });
+  if(!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches))play(true);
 })();
 </script>
 </body>
