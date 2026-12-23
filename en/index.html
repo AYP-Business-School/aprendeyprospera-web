@@ -323,6 +323,21 @@ img { max-width: 100%; height: auto; display: block; }
 .social a:hover { background: #FFFFFF; color: #0E1830; }
 .social a:focus-visible { outline: 2px solid #03C2FF; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .social a { transition: none; } }
+
+/* Saludo de Navidad y Año Nuevo (temporal: retirar en enero) */
+.greeting { padding-block: var(--space-3xl); }
+.greeting .grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: center; }
+.greeting .kind { color: var(--color-yellow); font-weight: 800; margin-bottom: var(--space-sm); }
+.greeting .lead { margin-top: var(--space-md); }
+.greeting .wish { margin-top: var(--space-lg); font-weight: 800; font-size: var(--text-lg); line-height: 1.35; }
+.greeting .player { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius-card); overflow: hidden; background: var(--color-night-2); }
+.greeting .player a, .greeting .player iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
+.greeting .player a:focus-visible { outline-offset: -4px; }
+.greeting .player img { width: 100%; height: 100%; object-fit: cover; }
+.greeting .play { position: absolute; left: var(--space-md); bottom: var(--space-md); display: flex; align-items: center; gap: var(--space-sm); background: var(--color-paper); color: var(--color-ink); border-radius: var(--radius-pill); padding: var(--space-xs) var(--space-lg) var(--space-xs) var(--space-xs); font-weight: 800; }
+.greeting .play i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--color-accent); }
+.greeting .play svg { width: 16px; height: 16px; fill: var(--color-ink); margin-left: var(--space-3xs); }
+@media (max-width: 60rem) { .greeting { padding-block: var(--space-2xl); } .greeting .grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); } }
 </style>
 <link rel="alternate" hreflang="es" href="../index.html">
 <link rel="alternate" hreflang="en" href="index.html">
@@ -385,6 +400,18 @@ img { max-width: 100%; height: auto; display: block; }
       <li><b class="num">130</b><span>volunteers</span></li>
       <li><b class="num">70</b><span>virtual forums</span></li>
     </ul>
+  </div>
+</section>
+
+<section class="greeting night" id="saludo" aria-labelledby="gr-h">
+  <div class="container grid">
+    <div class="player"><a href="https://youtu.be/5JBEWYwDbnU" data-video="5JBEWYwDbnU" data-title="The Light We Share"><img src="https://i.ytimg.com/vi/5JBEWYwDbnU/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy"><span class="play"><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 1.5v13l11-6.5z"/></svg></i>Watch the video (2:05)</span></a></div>
+    <div>
+      <p class="kind">Christmas and New Year 2027</p>
+      <h2 id="gr-h">The Light We Share</h2>
+      <p class="lead">Every great story begins with a small light. Thank you to every volunteer, instructor, mentor and student who shares their knowledge to open opportunities for others.</p>
+      <p class="wish">Merry Christmas, and a New Year full of new opportunities!</p>
+    </div>
   </div>
 </section>
 
@@ -701,6 +728,23 @@ img { max-width: 100%; height: auto; display: block; }
   box.addEventListener('mouseenter',stop); box.addEventListener('mouseleave',start);
   box.addEventListener('focusin',stop); box.addEventListener('focusout',start);
   start();
+})();
+</script>
+<script>
+/* Saludo de fin de año: el video de YouTube se carga solo al pulsar. Sin JavaScript, el enlace abre YouTube. */
+(function(){
+  var a=document.querySelector('.greeting .player a'); if(!a)return;
+  a.addEventListener('click',function(e){
+    if(e.ctrlKey||e.metaKey||e.shiftKey)return;
+    e.preventDefault();
+    var f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+a.getAttribute('data-video')+'?autoplay=1&rel=0&playsinline=1';
+    f.title=a.getAttribute('data-title');
+    f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen=true;
+    f.referrerPolicy='strict-origin-when-cross-origin';
+    a.parentNode.replaceChild(f,a); f.focus();
+  });
 })();
 </script>
 </body>
