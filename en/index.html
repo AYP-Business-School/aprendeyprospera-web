@@ -341,7 +341,7 @@ img { max-width: 100%; height: auto; display: block; }
 .show .wide { grid-column: 1 / -1; aspect-ratio: 21 / 9; }
 @media (min-width: 60.0625rem) { .show figure:not(.big):not(.wide) img { position: absolute; inset: 0; } }
 @media (max-width: 60rem) { .greeting { order: -1; } .hero { padding-top: var(--space-lg); } .show .wide { aspect-ratio: 16 / 9; } }
-@media (max-width: 40rem) { .greeting .foot { flex-direction: column; align-items: stretch; gap: var(--space-md); } }
+@media (max-width: 40rem) { .greeting .player.has-vertical { aspect-ratio: 9 / 16; width: min(100%, 34svh); min-width: 240px; margin-inline: auto; } .greeting .foot { flex-direction: column; align-items: stretch; gap: var(--space-md); } }
 </style>
 <link rel="alternate" hreflang="es" href="../index.html">
 <link rel="alternate" hreflang="en" href="index.html">
@@ -737,6 +737,9 @@ img { max-width: 100%; height: auto; display: block; }
   var box=document.querySelector('.greeting'); if(!box)return;
   var player=box.querySelector('.player'), a=player.querySelector('a'), btn=box.querySelector('.sound'), f=null;
   var HOST='https://www.youtube-nocookie.com';
+  /* En celulares se usa la versión vertical, si el enlace tiene data-vertical (y .player la clase has-vertical) */
+  var tall=a.getAttribute('data-vertical');
+  if(tall&&window.matchMedia&&window.matchMedia('(max-width: 40rem)').matches){ a.setAttribute('data-video',tall); a.href='https://www.youtube.com/shorts/'+tall; }
   function send(o){ if(f&&f.contentWindow)f.contentWindow.postMessage(JSON.stringify(o),HOST); }
   function cmd(n,args){ send({event:'command',func:n,args:args||[]}); }
   function play(muted){
