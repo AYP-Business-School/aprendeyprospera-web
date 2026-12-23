@@ -155,11 +155,15 @@ img { max-width: 100%; height: auto; display: block; }
 .forum-num b { font-variant-numeric: tabular-nums; font-size: var(--text-huge); line-height: 0.85; letter-spacing: -0.05em; font-weight: 800; }
 .forum-num span { margin-top: var(--space-md); font-weight: 800; font-size: var(--text-lg); }
 @media (min-width: 60.0625rem) { .forum:has(.forum-posters) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+@media (min-width: 60.0625rem) { .split-wide { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl); } .split-wide .forum-body { justify-content: center; } .split-wide .forum-body .actions { margin-top: 0; } .split-wide .news { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap-columns); } }
 .forum-posters { position: relative; background: var(--color-night-2); display: flex; flex-direction: column; justify-content: center; }
 .forum-posters .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .forum-posters .track::-webkit-scrollbar { display: none; }
 .forum-posters figure { flex: 0 0 100%; margin: 0; scroll-snap-align: start; display: flex; align-items: center; justify-content: center; }
-.forum-posters img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
+.forum-posters img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: contain; }
+.forum-posters figure a { display: block; width: 100%; }
+.forum-posters figure a:focus-visible { outline-offset: -4px; }
+.forum details p { margin-top: var(--space-xs); line-height: 1.6; }
 .forum-posters .ctrl { display: flex; align-items: center; justify-content: center; gap: var(--space-sm); padding: var(--space-sm); }
 .forum-posters button { font: inherit; cursor: pointer; border: 0; background: transparent; color: var(--color-night-text); }
 .forum-posters .arrow { width: 40px; height: 40px; border-radius: var(--radius-pill); border: 1px solid var(--color-night-rule); font-size: 1.25rem; line-height: 1; }
@@ -421,39 +425,31 @@ img { max-width: 100%; height: auto; display: block; }
       <h2 id="ev-h">Upcoming events and news</h2>
       <p class="lead"><a class="link" href="community.html#eventos">See all events</a></p>
     </div>
-    <div class="split">
-      <article class="forum night" aria-labelledby="f71">
-        <div class="forum-posters" role="region" aria-roledescription="carousel" aria-label="Posters for Virtual Forum 71">
+    <div class="split split-wide">
+      <article class="forum night" aria-labelledby="dba">
+        <div class="forum-posters" role="region" aria-roledescription="carousel" aria-label="Dream Builders Awards 2026 posters">
           <div class="track">
-            <figure><img src="../fotos/poster-foro71-general-en.jpg" alt="General poster for the 71st Virtual Forum: Close the year with financial intelligence. Plan your success for the year ahead! Friday, December 18, 7:00 p.m. (Boston), on Zoom. Host: María Laura Molina Castillo; speakers: Ana St. Louis and Gisella Soriano; moderator: José Antonio García Martínez" width="1080" height="1080" loading="lazy"></figure>
-            <figure><img src="../fotos/poster-foro71-gisella-en.jpg" alt="Poster for the 71st Virtual Forum with Gisella Soriano, Director of Small Business and Corporate Financing, City of Boston. Topic: 2027 Finances: Organize Your Money Today and Build Your Financial Stability" width="1080" height="1080" loading="lazy"></figure>
-            <figure><img src="../fotos/poster-foro71-ana-en.jpg" alt="Poster for the 71st Virtual Forum with Ana St. Louis, CEO and Founder of V.I.S.E. BRIDGE, Finance and Marketing Specialist. Topic: May 2027 find you creating, growing, and building, not just surviving" width="1080" height="1080" loading="lazy"></figure>
-            <figure><img src="../fotos/poster-foro71-jose.jpg" alt="Poster for the 71st Virtual Forum (in Spanish) with moderator José García, Business Administration Engineer, from Fundación Safiqui, Ecuador" width="1080" height="1080" loading="lazy"></figure>
+            <figure><a href="../fotos/dream-builders-seleccion-en.jpg" target="_blank" rel="noopener"><img src="../fotos/dream-builders-seleccion-en.jpg" alt="Dream Builders Awards 2026 Awards Selection Committee: Heydi Pazmiño, chair; Harol Alejandría, Luz R. Valdez, Vanessa Ramírez and William Orozco, jury members (open full size)" width="1080" height="1080" loading="lazy"></a></figure>
+            <figure><a href="../fotos/dream-builders-organizador-en.jpg" target="_blank" rel="noopener"><img src="../fotos/dream-builders-organizador-en.jpg" alt="Dream Builders Awards 2026 Organizing Committee: María Sierra, coordinator; María L. Molina, Sayuri Lobatón, Stephanie Fretel and Marcos Espinoza, members (open full size)" width="1080" height="1080" loading="lazy"></a></figure>
+            <figure><a href="../fotos/dream-builders-ganadores-2025.jpg" target="_blank" rel="noopener"><img src="../fotos/dream-builders-ganadores-2025.jpg" alt="Dream Builders Award Recipients 2025: Iveth Moreno, Julio Murillo, Heydi Pazmiño, Remo Cuadros, Ariana Aguilar, Paulina Colmenero, María Sierra, Madeleine Steczynski, Linda Anccana, Harol Alejandría, Toribio Gómez, Sayuri Lobatón, Daniel Álvarez, John Dobson, Cristina Candela and Julio Yurivilca (open full size)" width="940" height="788" loading="lazy"></a></figure>
           </div>
-          <div class="ctrl"><button class="arrow prev" type="button" aria-label="Previous poster">&#8249;</button><div class="dots"><button class="dot" type="button" aria-label="Show general forum poster" aria-current="true"></button><button class="dot" type="button" aria-label="Show poster for Gisella Soriano" aria-current="false"></button><button class="dot" type="button" aria-label="Show poster for Ana St. Louis" aria-current="false"></button><button class="dot" type="button" aria-label="Show poster for José García" aria-current="false"></button></div><button class="arrow next" type="button" aria-label="Next poster">&#8250;</button></div>
+          <div class="ctrl"><button class="arrow prev" type="button" aria-label="Previous poster">&#8249;</button><div class="dots"><button class="dot" type="button" aria-label="Show Selection Committee" aria-current="true"></button><button class="dot" type="button" aria-label="Show Organizing Committee" aria-current="false"></button><button class="dot" type="button" aria-label="Show 2025 recipients" aria-current="false"></button></div><button class="arrow next" type="button" aria-label="Next poster">&#8250;</button></div>
         </div>
         <div class="forum-body">
-          <p class="muted">Friday, December 18, 7:00 p.m. (Boston), on Zoom</p>
-          <h3 id="f71">Close the year with financial intelligence. Plan your success for the next one!</h3>
-          <p class="muted">Moderator: José García, Founder and Vice President of Fundación Safiqui (Ecuador) and Executive Director of the Specialization in E-Commerce and Digital Marketing with AI.</p>
-          <p class="muted">Free, with a certificate of participation for attendees.</p>
+          <p class="muted">Coming soon. Aprende y Prospera’s annual recognition</p>
+          <h3 id="dba">Dream Builders Awards 2026</h3>
+          <p class="muted">The Dream Builders Awards are Aprende y Prospera’s annual recognition celebrating the volunteers who, throughout the year, have shown exceptional commitment to our mission. These awards honor those whose dedication, talent, generosity and meaningful contributions have left a positive mark on our organization and on the communities we serve.</p>
+          <p class="muted">More than recognizing individual achievements, the Dream Builders Awards celebrate the power of working together and the impact of people who, by sharing their time, knowledge and experience, help build opportunities and make other people’s dreams come true.</p>
           <details>
-            <summary>Time in your country</summary>
-            <ul>
-              <li>6:00 p.m. Mexico, Guatemala, Honduras, El Salvador and Costa Rica</li>
-              <li>7:00 p.m. Peru, Colombia, Ecuador, Panama, Cuba and U.S. Eastern</li>
-              <li>8:00 p.m. Dominican Republic, Puerto Rico, Bolivia and Venezuela</li>
-              <li>9:00 p.m. Chile, Argentina, Brazil, Paraguay and Uruguay</li>
-            </ul>
+            <summary>Meet the Dream Builders Award Recipients 2025</summary>
+            <p>Iveth Moreno, Julio Murillo, Heydi Pazmiño, Remo Cuadros, Ariana Aguilar, Paulina Colmenero, María Sierra, Madeleine Steczynski, Linda Anccana, Harol Alejandría, Toribio Gómez, Sayuri Lobatón, Daniel Álvarez, John Dobson, Cristina Candela and Julio Yurivilca.</p>
           </details>
           <div class="actions">
-            <a class="btn btn-primary" href="https://forosayp.softr.app/foros-virtuales#registro" target="_blank" rel="noopener">Register for free</a>
-            <a class="btn btn-secondary" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Foro+Virtual+71+%28Aprende+y+Prospera%29&amp;dates=20261219T000000Z%2F20261219T013000Z&amp;details=Cierra+el+a%C3%B1o+con+inteligencia+financiera.+%C2%A1Planifica+tu+%C3%A9xito+para+el+pr%C3%B3ximo%21.+Registro%3A+https%3A%2F%2Fforosayp.softr.app%2Fforos-virtuales&amp;location=Zoom" target="_blank" rel="noopener">Add to calendar</a>
+            <a class="btn btn-primary" href="../fotos/dream-builders-ganadores-2025.jpg" target="_blank" rel="noopener">View the 2025 poster</a>
           </div>
         </div>
       </article>
       <ul class="news" aria-label="News">
-        <li><p class="kind">Recognition 2026</p><h3>Coming soon: AYP Dream Builders Awards 2026</h3><p>We recognize the year's most outstanding volunteers and the people who have driven Aprende y Prospera's growth.</p></li>
         <li><p class="kind">AYP Impact Review</p><h3><a href="https://ayp-business-school.github.io/ayp-impact-review/lector-n2.html">Issue 2 of our magazine is out</a></h3></li>
         <li><p class="kind">New specialization</p><h3><a href="programs.html#ia-agentica">We launched Applied Agentic AI</a></h3></li>
         <li><p class="kind">Event, October 2026</p><h3><a href="community.html#eventos-2026">Latino Talent in the Age of AI brought the community together in Cambridge</a></h3></li>
@@ -712,7 +708,7 @@ img { max-width: 100%; height: auto; display: block; }
 })();
 </script>
 <script>
-/* Foro Virtual: pósteres de las ponentes. Pasan solos cada 6 s; se detienen al pasar el cursor o enfocar, y no se mueven si la persona pide menos movimiento. */
+/* Pósteres de los Dream Builders Awards. Pasan solos cada 6 s; se detienen al pasar el cursor o enfocar, y no se mueven si la persona pide menos movimiento. */
 (function(){
   var box=document.querySelector('.forum-posters'); if(!box)return;
   var track=box.querySelector('.track'), slides=track.children, n=slides.length;
