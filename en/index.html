@@ -439,9 +439,9 @@ img { max-width: 100%; height: auto; display: block; }
           <div class="ctrl"><button class="arrow prev" type="button" aria-label="Previous poster">&#8249;</button><div class="dots"><button class="dot" type="button" aria-label="Show 2026 nominees, poster 1" aria-current="true"></button><button class="dot" type="button" aria-label="Show 2026 nominees, poster 2" aria-current="false"></button><button class="dot" type="button" aria-label="Show Selection Committee" aria-current="false"></button><button class="dot" type="button" aria-label="Show Organizing Committee" aria-current="false"></button><button class="dot" type="button" aria-label="Show 2025 recipients" aria-current="false"></button></div><button class="arrow next" type="button" aria-label="Next poster">&#8250;</button></div>
         </div>
         <div class="forum-body">
-          <p class="muted">Coming soon. Aprende y Prospera’s annual recognition</p>
+          <p class="muted"><span data-closed="Past event">Upcoming event</span>. Aprende y Prospera’s annual recognition</p>
           <h3 id="dba">Dream Builders Awards 2026</h3>
-          <p class="deadline"><span data-closed="Nominations are closed">Nominations close December 24, 2026</span></p>
+          <p class="deadline"><span data-closed="Held on December 30, 2026, on Zoom">Wednesday, December 30, 2026, 7:00 p.m. (Boston), on Zoom</span></p>
           <p class="muted">The Dream Builders Awards are Aprende y Prospera’s annual recognition celebrating the volunteers who, throughout the year, have shown exceptional commitment to our mission. These awards honor those whose dedication, talent, generosity and meaningful contributions have left a positive mark on our organization and on the communities we serve.</p>
           <p class="muted">More than recognizing individual achievements, the Dream Builders Awards celebrate the power of working together and the impact of people who, by sharing their time, knowledge and experience, help build opportunities and make other people’s dreams come true.</p>
           <details>
@@ -771,9 +771,9 @@ img { max-width: 100%; height: auto; display: block; }
 })();
 </script>
 <script>
-/* Dream Builders Awards: al terminar el 24 de diciembre de 2026 (hora de Boston), el aviso de cierre cambia solo. */
+/* Dream Builders Awards: al terminar el 30 de diciembre de 2026 (hora de Boston), el anuncio pasa solo a evento realizado. */
 (function(){
-  if(Date.now()<Date.parse('2026-12-25T00:00:00-05:00'))return;
+  if(Date.now()<Date.parse('2026-12-31T00:00:00-05:00'))return;
   document.querySelectorAll('[data-closed]').forEach(function(e){e.textContent=e.getAttribute('data-closed');});
 })();
 </script>
